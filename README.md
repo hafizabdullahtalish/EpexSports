@@ -103,3 +103,31 @@ Ye Apex Sports ka complete project hai. ZIP extract karke Visual Studio Communit
 Admin login `admin@apexsports.local` / `Admin@123` hai. Docker ke liye folder mein
 `docker compose up --build` chalayein aur browser mein `http://localhost:8084` kholein.
 UI mobile aur computer dono par theek chalti hai, aur har product ki image bhi lagi hui hai.
+
+
+## Docker
+
+Run the whole app (web + SQL Server) with one command:
+
+    docker compose up --build
+
+Then open http://localhost:8084 (use the port shown by `docker ps`).
+
+Stop everything:
+
+    docker compose down
+
+## CI/CD (GitHub Actions)
+
+The workflow `.github/workflows/ci-cd.yml` runs on every push to `main`:
+
+1. Restore and build the .NET project
+2. Run unit tests
+3. Build the Docker image
+
+## DevOps Stack
+
+- Version control: Git and GitHub
+- Containerization: Docker and Docker Compose
+- CI/CD: GitHub Actions
+- Cloud deployment (Azure): excluded as per university instructions
