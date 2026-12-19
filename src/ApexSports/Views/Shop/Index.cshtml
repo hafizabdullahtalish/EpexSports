@@ -1,0 +1,50 @@
+@model ShopVm
+@{ ViewData["Title"] = "Shop"; }
+<div class="shop-layout">
+  <aside class="filters">
+    <details class="filter-box" open>
+      <summary>Filters</summary>
+      <form method="get" asp-action="Index">
+        <label>Search<input type="search" name="search" value="@Model.Search" placeholder="Name, brand, sport" /></label>
+        <label>Category
+          <select name="categoryId"><option value="">All categories</option>
+          @foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option> }
+          </select></label>
+        <label>Sport
+          <select name="sport"><option value="">All sports</option>
+          @foreach (var s in Model.Sports) { <option value="@s" selected="@(Model.Sport == s)">@s</option> }
+          </select></label>
+        <label>Skill level
+          <select name="skill"><option value="">All levels</option>
+          @foreach (var s in Enum.GetValues<SkillLevel>()) { <option value="@s" selected="@(Model.Skill == s)">@s</option> }
+          </select></label>
+        <label>Sort
+          <select name="sort">
+            <option value="featured" selected="@(Model.Sort=="featured")">Featured</option>
+            <option value="price-asc" selected="@(Model.Sort=="price-asc")">Price: low to high</option>
+            <option value="price-desc" selected="@(Model.Sort=="price-desc")">Price: high to low</option>
+            <option value="name" selected="@(Model.Sort=="name")">Name A–Z</option>
+            <option value="newest" selected="@(Model.Sort=="newest")">Newest</option>
+          </select></label>
+        <button class="btn btn-primary btn-block" type="submit">Apply Filters</button>
+        <a class="btn btn-ghost btn-block" asp-action="Index">Clear</a>
+      </form>
+    </details>
+  </aside>
+  <section class="shop-results">
+    <div class="section-head"><h1>Shop Gear</h1><span>@Model.TotalCount product(s)</span></div>
+    @if (!Model.Products.Any()) { <div class="empty">No products match those filters. <a asp-action="Index">Clear filters</a></div> }
+    <div class="product-grid">
+      @foreach (var p in Model.Products) { <partial name="_ProductCard" model="p" /> }
+    </div>
+    @if (Model.TotalPages > 1)
+    {
+      <nav class="pagination" aria-label="Shop pages">
+        @for (var i = 1; i <= Model.TotalPages; i++)
+        {
+          <a class="@(i == Model.Page ? "active" : "")" asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-sport="@Model.Sport" asp-route-skill="@Model.Skill" asp-route-sort="@Model.Sort" asp-route-page="@i">@i</a>
+        }
+      </nav>
+    }
+  </section>
+</div>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="KETTLEBELL">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4e342e"/><stop offset="1" stop-color="#211512"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<path d="M300 235 a100 92 0 0 1 200 0" fill="none" stroke="#263238" stroke-width="42"/>
+<circle cx="400" cy="370" r="138" fill="#263238"/><ellipse cx="348" cy="305" rx="52" ry="34" fill="#fff" opacity=".22"/>
+<circle cx="400" cy="378" r="58" fill="#f04e23"/><text x="400" y="394" font-family="Arial" font-size="40" font-weight="900" fill="#fff" text-anchor="middle">12</text>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">KETTLEBELL</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

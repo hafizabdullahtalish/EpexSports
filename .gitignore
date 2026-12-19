@@ -1,0 +1,8 @@
+bin/
+obj/
+.env
+*.user
+.vs/
+TestResults/
+src/ApexSports/wwwroot/uploads/*
+!src/ApexSports/wwwroot/uploads/.gitkeep

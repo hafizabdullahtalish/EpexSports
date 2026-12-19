@@ -1,0 +1,53 @@
+@{ ViewData["Title"] = "Gear Up. Play Hard."; var cats = (List<Category>)ViewBag.Categories; var featured = (List<Product>)ViewBag.Featured; var fresh = (List<Product>)ViewBag.NewArrivals; }
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Pakistan's Sports Equipment Store</p>
+    <h1>GEAR UP.<br/><span>PLAY HARD.</span></h1>
+    <p>Cricket, football, gym, running and more — genuine gear with size options, honest prices and cash on delivery.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary btn-lg" asp-controller="Shop" asp-action="Index">Shop All Gear</a>
+      <a class="btn btn-light btn-lg" asp-controller="Shop" asp-action="Index" asp-route-skill="Pro">Pro Collection</a>
+    </div>
+    <div class="hero-stats"><div><strong>18+</strong><span>Products</span></div><div><strong>7</strong><span>Sports</span></div><div><strong>COD</strong><span>Nationwide</span></div></div>
+  </div>
+  <div class="hero-media"><img src="/images/products/hero-sports.svg" alt="Athlete with sports equipment" /></div>
+</section>
+
+<section>
+  <div class="section-head"><h2>Shop by Sport</h2><a asp-controller="Shop" asp-action="Index">View all →</a></div>
+  <div class="category-grid">
+    @foreach (var c in cats)
+    {
+      <a class="category-tile" asp-controller="Shop" asp-action="Index" asp-route-categoryId="@c.Id">
+        <img src="@c.ImagePath" alt="@c.Name" loading="lazy" />
+        <span>@c.Name</span><small>@c.Description</small>
+      </a>
+    }
+  </div>
+</section>
+
+<section>
+  <div class="section-head"><h2>Featured Gear</h2><a asp-controller="Shop" asp-action="Index" asp-route-sort="featured">More featured →</a></div>
+  <div class="product-grid">
+    @foreach (var p in featured) { <partial name="_ProductCard" model="p" /> }
+  </div>
+</section>
+
+<section class="promo-band">
+  <div><h2>Train at home. Spend less.</h2><p>Gym &amp; fitness essentials with free delivery over Rs. 10,000.</p></div>
+  <a class="btn btn-light btn-lg" asp-controller="Shop" asp-action="Index" asp-route-sport="Gym">Shop Fitness</a>
+</section>
+
+<section>
+  <div class="section-head"><h2>New Arrivals</h2><a asp-controller="Shop" asp-action="Index" asp-route-sort="newest">Latest first →</a></div>
+  <div class="product-grid">
+    @foreach (var p in fresh) { <partial name="_ProductCard" model="p" /> }
+  </div>
+</section>
+
+<section class="perks">
+  <div>🚚<strong>Fast Delivery</strong><span>Free over Rs. 10,000</span></div>
+  <div>💵<strong>Cash on Delivery</strong><span>Pay at your door</span></div>
+  <div>↩️<strong>Easy Returns</strong><span>7-day size exchange</span></div>
+  <div>🏆<strong>Genuine Gear</strong><span>Checked before dispatch</span></div>
+</section>

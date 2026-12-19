@@ -1,0 +1,12 @@
+@model List<Address>
+@{ ViewData["Title"] = "My Addresses"; }
+<section class="narrow"><div class="section-head"><h1>My Addresses</h1><a class="btn btn-primary" asp-action="AddAddress">+ Add Address</a></div>
+<nav class="account-nav"><a asp-action="Profile">Profile</a><a asp-action="Addresses" class="active">Addresses</a><a asp-action="Orders">Orders</a><a asp-action="ChangePassword">Change Password</a></nav>
+@if (!Model.Any()) { <div class="empty">No addresses yet.</div> }
+@foreach (var a in Model)
+{
+<article class="address-card"><strong>@a.FullName</strong> @if (a.IsDefault) { <span class="pill">Default</span> }
+<p>@a.Line1, @a.City @a.PostalCode<br/>@a.Phone</p>
+<a class="btn btn-ghost btn-sm" asp-action="EditAddress" asp-route-id="@a.Id">Edit</a>
+<form asp-action="DeleteAddress" method="post" class="inline-form"><input type="hidden" name="id" value="@a.Id" /><button class="btn btn-danger-ghost btn-sm" type="submit">Delete</button></form></article>
+}</section>

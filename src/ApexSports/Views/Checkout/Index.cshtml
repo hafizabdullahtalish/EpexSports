@@ -1,0 +1,40 @@
+@model CheckoutVm
+@{ ViewData["Title"] = "Checkout"; }
+<h1>Checkout</h1>
+<form asp-action="PlaceOrder" method="post" class="cart-layout">
+  <div>
+    <section class="form-card">
+      <h2>Delivery Address</h2>
+      @if (Model.Addresses.Any())
+      {
+        <label class="radio-row"><input type="radio" name="UseNewAddress" value="false" checked="@(!Model.UseNewAddress)" /> Use a saved address</label>
+        <label>Saved address
+          <select name="AddressId">
+            @foreach (var a in Model.Addresses) { <option value="@a.Id" selected="@(Model.AddressId == a.Id)">@a.FullName — @a.Line1, @a.City @(a.IsDefault ? "(default)" : "")</option> }
+          </select></label>
+        <label class="radio-row"><input type="radio" name="UseNewAddress" value="true" checked="@Model.UseNewAddress" /> Deliver to a new address</label>
+      }
+      else { <input type="hidden" name="UseNewAddress" value="true" /> }
+      <div class="form-grid">
+        <label>Full name<input name="NewAddress.FullName" value="@Model.NewAddress.FullName" autocomplete="name" /></label>
+        <label>Phone<input name="NewAddress.Phone" value="@Model.NewAddress.Phone" autocomplete="tel" /></label>
+        <label class="span-2">Address<input name="NewAddress.Line1" value="@Model.NewAddress.Line1" autocomplete="street-address" /></label>
+        <label>City<input name="NewAddress.City" value="@Model.NewAddress.City" /></label>
+        <label>Postal code<input name="NewAddress.PostalCode" value="@Model.NewAddress.PostalCode" /></label>
+      </div>
+    </section>
+    <section class="form-card"><h2>Payment</h2><p><strong>Cash on Delivery</strong> — pay when your gear arrives. No card needed.</p></section>
+  </div>
+  <aside class="summary-card">
+    <h2>Your Order</h2>
+    @foreach (var i in Model.Items)
+    {
+      var unit = StoreLogic.EffectivePrice(i.Product!.Price, i.Variant!.PriceAdjustment);
+      <div><span>@i.Product.Name (@i.Variant.Label) × @i.Quantity</span><strong>Rs. @((unit * i.Quantity).ToString("N0"))</strong></div>
+    }
+    <div><span>Subtotal</span><strong>Rs. @Model.Subtotal.ToString("N0")</strong></div>
+    <div><span>Delivery</span><strong>@(Model.DeliveryFee == 0 ? "FREE" : $"Rs. {Model.DeliveryFee:N0}")</strong></div>
+    <div class="summary-total"><span>Total payable</span><strong>Rs. @Model.Total.ToString("N0")</strong></div>
+    <button class="btn btn-primary btn-lg btn-block" type="submit">Place Order</button>
+  </aside>
+</form>

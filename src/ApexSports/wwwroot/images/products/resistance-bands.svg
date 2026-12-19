@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="RESISTANCE BANDS">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6a1b9a"/><stop offset="1" stop-color="#2a0645"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<g fill="none" stroke-width="34"><ellipse cx="400" cy="300" rx="235" ry="150" stroke="#ef5350"/>
+<ellipse cx="400" cy="300" rx="182" ry="112" stroke="#ffca28"/><ellipse cx="400" cy="300" rx="130" ry="76" stroke="#26a69a"/>
+<ellipse cx="400" cy="300" rx="80" ry="44" stroke="#42a5f5"/></g>
+<text x="400" y="314" font-family="Arial" font-size="34" font-weight="900" fill="#fff" text-anchor="middle">SET OF 5</text>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">RESISTANCE BANDS</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

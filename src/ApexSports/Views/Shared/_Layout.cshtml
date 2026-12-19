@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewData["Title"] - Apex Sports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+<div class="announce">FREE DELIVERY ON ORDERS OVER Rs. 10,000 &nbsp;•&nbsp; CASH ON DELIVERY AVAILABLE</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" asp-controller="Home" asp-action="Index">APEX<span>SPORTS</span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+    <nav class="main-nav" id="mainNav">
+      <a asp-controller="Home" asp-action="Index">Home</a>
+      <a asp-controller="Shop" asp-action="Index">Shop</a>
+      <a asp-controller="Shop" asp-action="Index" asp-route-sport="Cricket">Cricket</a>
+      <a asp-controller="Shop" asp-action="Index" asp-route-sport="Football">Football</a>
+      <a asp-controller="Home" asp-action="SizeGuide">Size Guide</a>
+      <a asp-controller="Home" asp-action="About">About</a>
+    </nav>
+    <form class="header-search" asp-controller="Shop" asp-action="Index" method="get">
+      <input type="search" name="search" placeholder="Search bats, shoes, brands…" aria-label="Search products" />
+      <button type="submit" aria-label="Search">⌕</button>
+    </form>
+    <div class="header-actions">
+      @if (User.Identity?.IsAuthenticated == true)
+      {
+        <a asp-controller="Cart" asp-action="Index" class="icon-link">🛒<span>Cart</span></a>
+        <a asp-controller="Account" asp-action="Orders" class="icon-link">📦<span>Orders</span></a>
+        <a asp-controller="Account" asp-action="Profile" class="icon-link">👤<span>Account</span></a>
+        @if (User.IsInRole("Admin")) { <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="btn btn-dark btn-sm">Admin</a> }
+        <form asp-controller="Account" asp-action="Logout" method="post" class="inline-form">
+          <button class="btn btn-ghost btn-sm" type="submit">Logout</button>
+        </form>
+      }
+      else
+      {
+        <a asp-controller="Account" asp-action="Login" class="btn btn-ghost btn-sm">Login</a>
+        <a asp-controller="Account" asp-action="Register" class="btn btn-primary btn-sm">Join Now</a>
+      }
+    </div>
+  </div>
+</header>
+<main class="container page">
+  @if (TempData["Success"] is string ok) { <div class="alert alert-success">@ok</div> }
+  @if (TempData["Error"] is string err) { <div class="alert alert-error">@err</div> }
+  @RenderBody()
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div><div class="logo light">APEX<span>SPORTS</span></div><p>Gear Up. Play Hard. Quality sports equipment for every athlete in Pakistan.</p></div>
+    <div><h4>Shop</h4><a asp-controller="Shop" asp-action="Index">All Products</a><a asp-controller="Shop" asp-action="Index" asp-route-sport="Cricket">Cricket</a><a asp-controller="Shop" asp-action="Index" asp-route-sport="Running">Running</a></div>
+    <div><h4>Help</h4><a asp-controller="Home" asp-action="SizeGuide">Size &amp; Weight Guide</a><a asp-controller="Account" asp-action="Orders">Track Orders</a><a asp-controller="Home" asp-action="About">About Us</a></div>
+    <div><h4>Contact</h4><p>12 Stadium Road, Lahore<br/>support@apexsports.local<br/>0300-1234567</p></div>
+  </div>
+  <div class="container footer-bottom">© @DateTime.Now.Year Apex Sports — Semester project demo store. Cash on Delivery only.</div>
+</footer>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

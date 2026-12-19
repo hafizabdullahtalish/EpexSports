@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="CRICKET BAT">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6c177"/><stop offset="1" stop-color="#e07a2f"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<g transform="rotate(28 400 300)"><rect x="368" y="70" width="34" height="180" rx="14" fill="#263238"/><rect x="360" y="235" width="52" height="40" fill="#37474f"/>
+<path d="M330 275 h112 v215 q0 42 -56 42 q-56 0 -56 -42 Z" fill="#e8c39a" stroke="#b07a45" stroke-width="6"/>
+<rect x="372" y="300" width="28" height="180" rx="12" fill="#f04e23"/><text x="386" y="420" font-family="Arial" font-size="30" font-weight="900" fill="#fff" text-anchor="middle" transform="rotate(90 386 420)">APEX PRO</text></g>
+<circle cx="590" cy="430" r="52" fill="#b71c1c"/><path d="M560 392 q30 38 0 76 M620 392 q-30 38 0 76" stroke="#fff" stroke-width="5" fill="none" stroke-dasharray="8 7"/>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">CRICKET BAT</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

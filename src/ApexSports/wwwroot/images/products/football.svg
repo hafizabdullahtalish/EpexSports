@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="MATCH FOOTBALL">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1565c0"/><stop offset="1" stop-color="#0b1f3a"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<circle cx="400" cy="295" r="175" fill="#fafafa"/><ellipse cx="330" cy="205" rx="72" ry="44" fill="#fff"/>
+<polygon points="400,225 468,275 442,355 358,355 332,275" fill="#101418"/>
+<polygon points="400,120 452,168 400,225 348,168" fill="#f04e23"/><polygon points="575,295 510,345 442,355 468,275 520,225" fill="#f04e23"/>
+<polygon points="225,295 280,225 332,275 358,355 290,345" fill="#0b1f3a"/><polygon points="315,455 358,355 442,355 485,455 400,470" fill="#0b1f3a"/>
+<path d="M400 120 L400 225 M575 295 L468 275 M225 295 L332 275 M315 455 L358 355 M485 455 L442 355" stroke="#90a4ae" stroke-width="5"/>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">MATCH FOOTBALL</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

@@ -1,0 +1,21 @@
+@{ ViewData["Title"] = "Dashboard"; }
+<h1>Dashboard</h1>
+<div class="stat-grid">
+<div class="stat-card"><span>Customers</span><strong>@ViewBag.Customers</strong></div>
+<div class="stat-card"><span>Products</span><strong>@ViewBag.Products</strong></div>
+<div class="stat-card"><span>Orders</span><strong>@ViewBag.Orders</strong></div>
+<div class="stat-card accent"><span>Sales (excl. cancelled)</span><strong>Rs. @(((decimal)ViewBag.Sales).ToString("N0"))</strong></div>
+<div class="stat-card warn"><span>Pending orders</span><strong>@ViewBag.Pending</strong></div>
+</div>
+<h2>Recent Orders</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th></th></tr></thead>
+<tbody>@foreach (var o in (List<Order>)ViewBag.RecentOrders) {
+<tr><td>@o.OrderNumber</td><td>@o.User?.FullName</td><td>Rs. @o.Total.ToString("N0")</td><td><span class="pill status-@o.Status">@o.Status</span></td>
+<td><a class="btn btn-ghost btn-sm" asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@o.Id">Open</a></td></tr> }
+</tbody></table></div>
+<h2>Low Stock (≤ 5)</h2>
+@if (!((List<ProductVariant>)ViewBag.LowStock).Any()) { <p>All options are well stocked.</p> }
+<div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>Option</th><th>Stock</th></tr></thead>
+<tbody>@foreach (var v in (List<ProductVariant>)ViewBag.LowStock) {
+<tr><td>@v.Product?.Name</td><td>@v.Label</td><td><strong>@v.Stock</strong></td></tr> }
+</tbody></table></div>

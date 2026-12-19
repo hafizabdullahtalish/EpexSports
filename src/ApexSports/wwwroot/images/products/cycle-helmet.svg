@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="AERO CYCLE HELMET">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#263238"/><stop offset="1" stop-color="#000000"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<path d="M150 380 a250 205 0 0 1 500 0 Z" fill="#161c22"/><path d="M150 380 h500 v34 q-250 34 -500 0Z" fill="#f04e23"/>
+<path d="M245 300 q30 -92 105 -128 M360 268 q18 -82 72 -112 M480 280 q34 -66 92 -84" stroke="#455a64" stroke-width="34" fill="none" stroke-linecap="round"/>
+<path d="M290 414 l60 84 M520 414 l-46 84 M350 498 h124" stroke="#eceff1" stroke-width="14" fill="none"/>
+<circle cx="590" cy="330" r="17" fill="#ffcc02"/>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">AERO CYCLE HELMET</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

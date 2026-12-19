@@ -1,0 +1,11 @@
+@model List<Order>
+@{ ViewData["Title"] = "My Orders"; }
+<section><h1>My Orders</h1>
+<nav class="account-nav"><a asp-action="Profile">Profile</a><a asp-action="Addresses">Addresses</a><a asp-action="Orders" class="active">Orders</a><a asp-action="ChangePassword">Change Password</a></nav>
+@if (!Model.Any()) { <div class="empty">No orders yet. <a asp-controller="Shop" asp-action="Index">Shop gear →</a></div> }
+<div class="table-wrap"><table class="table"><thead><tr><th>Order</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th>Payment</th><th></th></tr></thead>
+<tbody>@foreach (var o in Model) {
+<tr><td><strong>@o.OrderNumber</strong></td><td>@o.CreatedAt.ToString("dd MMM yyyy")</td><td>@o.Items.Sum(i => i.Quantity)</td>
+<td>Rs. @o.Total.ToString("N0")</td><td><span class="pill status-@o.Status">@o.Status</span></td><td>@o.PaymentStatus</td>
+<td><a class="btn btn-ghost btn-sm" asp-action="OrderDetails" asp-route-id="@o.Id">Details</a></td></tr> }
+</tbody></table></div></section>

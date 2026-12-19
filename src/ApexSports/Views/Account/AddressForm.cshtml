@@ -1,0 +1,13 @@
+@model AddressVm
+@{ ViewData["Title"] = Model.Id == 0 ? "Add Address" : "Edit Address"; }
+<section class="narrow"><h1>@ViewData["Title"]</h1>
+<form asp-action="SaveAddress" method="post" class="form-card">
+<input type="hidden" asp-for="Id" /><div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<label>Full name<input asp-for="FullName" /></label><span asp-validation-for="FullName" class="field-error"></span>
+<label>Phone<input asp-for="Phone" /></label><span asp-validation-for="Phone" class="field-error"></span>
+<label>Address<input asp-for="Line1" /></label><span asp-validation-for="Line1" class="field-error"></span>
+<label>City<input asp-for="City" /></label><span asp-validation-for="City" class="field-error"></span>
+<label>Postal code<input asp-for="PostalCode" /></label>
+<label class="radio-row"><input asp-for="IsDefault" /> Make this my default address</label>
+<button class="btn btn-primary" type="submit">Save Address</button>
+<a class="btn btn-ghost" asp-action="Addresses">Cancel</a></form></section>

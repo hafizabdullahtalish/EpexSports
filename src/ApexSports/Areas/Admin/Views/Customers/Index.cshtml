@@ -1,0 +1,9 @@
+@model List<ApplicationUser>
+@{ ViewData["Title"] = "Customers"; var counts = (Dictionary<string,(int Count, decimal Spent)>)ViewBag.OrderCounts; }
+<h1>Customers</h1>
+<div class="table-wrap"><table class="table"><thead><tr><th>Name</th><th>Email</th><th>Orders</th><th>Total spent</th><th>Locked</th><th></th></tr></thead>
+<tbody>@foreach (var u in Model) { var c = counts.TryGetValue(u.Id, out var v) ? v : (0, 0m); var locked = u.LockoutEnd.HasValue && u.LockoutEnd > DateTimeOffset.UtcNow;
+<tr><td><strong>@u.FullName</strong></td><td>@u.Email</td><td>@c.Item1</td><td>Rs. @c.Item2.ToString("N0")</td><td>@(locked ? "Yes" : "No")</td>
+<td class="row-actions"><a class="btn btn-ghost btn-sm" asp-action="History" asp-route-id="@u.Id">History</a>
+<form asp-action="ToggleLock" method="post" class="inline-form"><input type="hidden" name="id" value="@u.Id" /><button class="btn btn-ghost btn-sm" type="submit">@(locked ? "Unlock" : "Lock")</button></form></td></tr> }
+</tbody></table></div>

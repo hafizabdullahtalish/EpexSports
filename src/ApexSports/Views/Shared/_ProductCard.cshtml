@@ -1,0 +1,35 @@
+@model Product
+@{
+    var discount = StoreLogic.DiscountPercent(Model.Price, Model.CompareAtPrice);
+    var firstVariant = Model.Variants.OrderByDescending(v => v.Stock).FirstOrDefault();
+}
+<article class="product-card">
+  <a class="card-media" asp-controller="Shop" asp-action="Details" asp-route-id="@Model.Id">
+    <img src="@Model.ImagePath" alt="@Model.Name" loading="lazy" />
+    @if (discount.HasValue) { <span class="badge-discount">-@discount%</span> }
+    <span class="badge-skill">@Model.SkillLevel</span>
+  </a>
+  <div class="card-body">
+    <div class="card-brand">@Model.Brand · @Model.Sport</div>
+    <a class="card-title" asp-controller="Shop" asp-action="Details" asp-route-id="@Model.Id">@Model.Name</a>
+    <div class="stars" aria-label="Rating @Model.AverageRating.ToString("0.0") of 5">
+      @for (var i = 1; i <= 5; i++) { <span class="@(i <= Math.Round(Model.AverageRating) ? "on" : "")">★</span> }
+      <small>(@Model.Reviews.Count(r => r.IsApproved))</small>
+    </div>
+    <div class="price-row">
+      <span class="price">Rs. @Model.Price.ToString("N0")</span>
+      @if (Model.CompareAtPrice.HasValue) { <span class="compare">Rs. @Model.CompareAtPrice.Value.ToString("N0")</span> }
+    </div>
+    <div class="stock @(Model.TotalStock <= 0 ? "out" : Model.TotalStock <= 5 ? "low" : "")">@StoreLogic.AvailabilityLabel(Model.TotalStock)</div>
+    @if (firstVariant is not null && firstVariant.Stock > 0)
+    {
+      <form asp-controller="Cart" asp-action="Add" method="post">
+        <input type="hidden" name="productId" value="@Model.Id" />
+        <input type="hidden" name="variantId" value="@firstVariant.Id" />
+        <input type="hidden" name="quantity" value="1" />
+        <button class="btn btn-primary btn-block" type="submit">Quick Add — @firstVariant.Label</button>
+      </form>
+    }
+    else { <a class="btn btn-ghost btn-block" asp-controller="Shop" asp-action="Details" asp-route-id="@Model.Id">View Details</a> }
+  </div>
+</article>

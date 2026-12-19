@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="LEATHER BALLS">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8e2424"/><stop offset="1" stop-color="#5d1212"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<circle cx="400" cy="300" r="165" fill="#c62828"/><ellipse cx="335" cy="215" rx="70" ry="42" fill="#fff" opacity=".28"/>
+<path d="M310 165 q90 135 0 270 M490 165 q-90 135 0 270" stroke="#fff" stroke-width="9" fill="none" stroke-dasharray="16 12"/>
+<circle cx="610" cy="420" r="62" fill="#eceff1"/><path d="M578 376 q32 44 0 88 M642 376 q-32 44 0 88" stroke="#b71c1c" stroke-width="6" fill="none" stroke-dasharray="9 8"/>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">LEATHER BALLS</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

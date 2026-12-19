@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="LIFTING GLOVES">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#37474f"/><stop offset="1" stop-color="#101418"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<g><path d="M255 470 v-190 q0 -34 34 -34 v-72 q0 -30 30 -30 t30 30 v-24 q0 -30 30 -30 t30 30 v34 q44 -6 44 40 v246Z" fill="#263238"/>
+<path d="M255 400 h198" stroke="#f04e23" stroke-width="26"/><rect x="255" y="430" width="198" height="52" fill="#101418"/>
+<path d="M510 470 v-150 q0 -30 30 -30 v-58 q0 -26 26 -26 t26 26 v-18 q0 -26 26 -26 t26 26 v28 q38 -4 38 34 v194Z" fill="#37474f" opacity=".92"/>
+<path d="M510 410 h172" stroke="#ffcc02" stroke-width="20"/></g>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">LIFTING GLOVES</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

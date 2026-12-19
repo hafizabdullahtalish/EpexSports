@@ -1,0 +1,12 @@
+@model LoginVm
+@{ ViewData["Title"] = "Login"; }
+<section class="auth-card"><h1>Welcome back</h1>
+<form asp-action="Login" method="post">
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<input type="hidden" asp-for="ReturnUrl" />
+<label>Email<input asp-for="Email" autocomplete="email" /></label><span asp-validation-for="Email" class="field-error"></span>
+<label>Password<input asp-for="Password" autocomplete="current-password" /></label><span asp-validation-for="Password" class="field-error"></span>
+<label class="radio-row"><input asp-for="RememberMe" /> Remember me</label>
+<button class="btn btn-primary btn-lg btn-block" type="submit">Login</button>
+</form><p>New here? <a asp-action="Register">Create an account</a></p>
+<p class="demo-note">Demo admin: admin@apexsports.local / Admin@123<br/>Demo customer: customer@demo.local / Customer@123</p></section>

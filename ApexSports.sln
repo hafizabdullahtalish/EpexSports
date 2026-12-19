@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApexSports", "src\ApexSports\ApexSports.csproj", "{4535D987-BD44-4B56-A4A0-FC2878CEF81B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApexSports.Tests", "tests\ApexSports.Tests\ApexSports.Tests.csproj", "{04E0D6B7-A495-48E4-B841-7987358FB86A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{4535D987-BD44-4B56-A4A0-FC2878CEF81B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4535D987-BD44-4B56-A4A0-FC2878CEF81B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4535D987-BD44-4B56-A4A0-FC2878CEF81B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4535D987-BD44-4B56-A4A0-FC2878CEF81B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04E0D6B7-A495-48E4-B841-7987358FB86A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04E0D6B7-A495-48E4-B841-7987358FB86A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04E0D6B7-A495-48E4-B841-7987358FB86A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04E0D6B7-A495-48E4-B841-7987358FB86A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

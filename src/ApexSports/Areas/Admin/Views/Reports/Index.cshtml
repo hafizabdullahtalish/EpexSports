@@ -1,0 +1,16 @@
+@{ ViewData["Title"] = "Reports"; }
+<h1>Reports</h1>
+<div class="stat-grid">
+<div class="stat-card accent"><span>Total sales (excl. cancelled)</span><strong>Rs. @(((decimal)ViewBag.TotalSales).ToString("N0"))</strong></div>
+<div class="stat-card"><span>Orders</span><strong>@ViewBag.OrderCount</strong></div>
+<div class="stat-card"><span>Average order value</span><strong>Rs. @(((decimal)ViewBag.AverageOrder).ToString("N0"))</strong></div>
+</div>
+<h2>Orders by Status</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Status</th><th>Orders</th><th>Amount</th></tr></thead>
+<tbody>@foreach (var s in ViewBag.ByStatus) { <tr><td><span class="pill status-@s.Status">@s.Status</span></td><td>@s.Count</td><td>Rs. @s.Amount.ToString("N0")</td></tr> }</tbody></table></div>
+<h2>Sales by Product</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>Qty sold</th><th>Revenue</th></tr></thead>
+<tbody>@foreach (var p in ViewBag.ByProduct) { <tr><td>@p.Name</td><td>@p.Qty</td><td>Rs. @p.Amount.ToString("N0")</td></tr> }</tbody></table></div>
+<h2>Sales by Category</h2>
+<div class="table-wrap"><table class="table"><thead><tr><th>Category</th><th>Qty sold</th><th>Revenue</th></tr></thead>
+<tbody>@foreach (var c in ViewBag.ByCategory) { <tr><td>@c.Name</td><td>@c.Qty</td><td>Rs. @c.Amount.ToString("N0")</td></tr> }</tbody></table></div>

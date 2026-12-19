@@ -1,0 +1,10 @@
+@model ProfileVm
+@{ ViewData["Title"] = "My Account"; }
+<section class="narrow"><h1>My Account</h1>
+<nav class="account-nav"><a asp-action="Profile" class="active">Profile</a><a asp-action="Addresses">Addresses</a><a asp-action="Orders">Orders</a><a asp-action="ChangePassword">Change Password</a></nav>
+<form asp-action="Profile" method="post" class="form-card">
+<div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<label>Email<input value="@Model.Email" disabled /></label>
+<label>Full name<input asp-for="FullName" /></label><span asp-validation-for="FullName" class="field-error"></span>
+<label>Phone<input asp-for="PhoneNumber" /></label><span asp-validation-for="PhoneNumber" class="field-error"></span>
+<button class="btn btn-primary" type="submit">Save Profile</button></form></section>

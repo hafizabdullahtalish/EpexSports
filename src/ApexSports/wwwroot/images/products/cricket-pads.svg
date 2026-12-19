@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="PADS & GLOVES SET">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eceff1"/><stop offset="1" stop-color="#b0bec5"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<circle cx="660" cy="90" r="150" fill="#ffffff" opacity="0.14"/><circle cx="90" cy="520" r="120" fill="#ffffff" opacity="0.12"/>
+<path d="M0 470 L800 380 L800 600 L0 600 Z" fill="#0b1f3a" opacity="0.18"/>
+
+<g><path d="M270 130 h110 l18 330 q-73 26 -146 0 Z" fill="#fafafa" stroke="#90a4ae" stroke-width="6"/>
+<path d="M420 130 h110 l18 330 q-73 26 -146 0 Z" fill="#fafafa" stroke="#90a4ae" stroke-width="6"/>
+<path d="M262 220 h140 M258 320 h148 M412 220 h140 M408 320 h148" stroke="#f04e23" stroke-width="12"/>
+<rect x="300" y="105" width="50" height="42" rx="10" fill="#0b1f3a"/><rect x="450" y="105" width="50" height="42" rx="10" fill="#0b1f3a"/></g>
+<text x="48" y="552" font-family="Arial, sans-serif" font-size="34" font-weight="900" fill="#ffffff" letter-spacing="2">PADS & GLOVES SET</text>
+<text x="48" y="70" font-family="Arial, sans-serif" font-size="26" font-weight="900" fill="#ffffff" opacity="0.9">APEX SPORTS</text>
+</svg>

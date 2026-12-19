@@ -1,0 +1,14 @@
+@model Order
+@{ ViewData["Title"] = $"Order {Model.OrderNumber}"; }
+<h1>Order @Model.OrderNumber</h1>
+<p><strong>Customer:</strong> @Model.User?.FullName (@Model.User?.Email)<br/>
+<strong>Deliver to:</strong> @Model.ShipFullName, @Model.ShipLine1, @Model.ShipCity @Model.ShipPostalCode · @Model.ShipPhone</p>
+<div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>Option</th><th>Unit</th><th>Qty</th><th>Total</th></tr></thead>
+<tbody>@foreach (var i in Model.Items) { <tr><td>@i.ProductName</td><td>@i.VariantLabel</td><td>Rs. @i.UnitPrice.ToString("N0")</td><td>@i.Quantity</td><td>Rs. @i.LineTotal.ToString("N0")</td></tr> }</tbody></table></div>
+<p>Subtotal Rs. @Model.Subtotal.ToString("N0") · Delivery @(Model.DeliveryFee==0?"FREE":$"Rs. {Model.DeliveryFee:N0}") · <strong>Total Rs. @Model.Total.ToString("N0")</strong> (@Model.PaymentMethod)</p>
+<form asp-action="UpdateStatus" method="post" class="form-card">
+<input type="hidden" name="id" value="@Model.Id" />
+<label>Order status<select name="status">@foreach (var s in Enum.GetValues<OrderStatus>()) { <option value="@s" selected="@(Model.Status==s)">@s</option> }</select></label>
+<label>Payment status<select name="paymentStatus"><option selected="@(Model.PaymentStatus=="Pending")">Pending</option><option selected="@(Model.PaymentStatus=="Paid")">Paid</option><option selected="@(Model.PaymentStatus=="Refunded")">Refunded</option></select></label>
+<button class="btn btn-primary" type="submit">Update Order</button>
+<a class="btn btn-ghost" asp-action="Index">Back</a></form>

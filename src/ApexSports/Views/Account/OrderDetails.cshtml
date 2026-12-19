@@ -1,0 +1,20 @@
+@model Order
+@{ ViewData["Title"] = $"Order {Model.OrderNumber}"; var steps = new[]{OrderStatus.Pending,OrderStatus.Confirmed,OrderStatus.Processing,OrderStatus.Shipped,OrderStatus.Delivered}; }
+<section class="narrow-wide"><div class="section-head"><h1>Order @Model.OrderNumber</h1><span class="pill status-@Model.Status">@Model.Status</span></div>
+@if (Model.Status != OrderStatus.Cancelled)
+{
+<ol class="timeline">@foreach (var s in steps) { <li class="@(Array.IndexOf(steps, s) <= Array.IndexOf(steps, Model.Status) ? "done" : "")">@s</li> }</ol>
+}
+<div class="table-wrap"><table class="table"><thead><tr><th>Product</th><th>Option</th><th>Unit price</th><th>Qty</th><th>Line total</th></tr></thead>
+<tbody>@foreach (var i in Model.Items) { <tr><td>@i.ProductName</td><td>@i.VariantLabel</td><td>Rs. @i.UnitPrice.ToString("N0")</td><td>@i.Quantity</td><td>Rs. @i.LineTotal.ToString("N0")</td></tr> }</tbody></table></div>
+<div class="summary-card inline-summary">
+<div><span>Subtotal</span><strong>Rs. @Model.Subtotal.ToString("N0")</strong></div>
+<div><span>Delivery</span><strong>@(Model.DeliveryFee == 0 ? "FREE" : $"Rs. {Model.DeliveryFee:N0}")</strong></div>
+<div class="summary-total"><span>Total (@Model.PaymentMethod — @Model.PaymentStatus)</span><strong>Rs. @Model.Total.ToString("N0")</strong></div></div>
+<p><strong>Deliver to:</strong> @Model.ShipFullName, @Model.ShipLine1, @Model.ShipCity @Model.ShipPostalCode · @Model.ShipPhone</p>
+@if (Model.Status is OrderStatus.Pending or OrderStatus.Confirmed)
+{
+<form asp-action="CancelOrder" method="post"><input type="hidden" name="id" value="@Model.Id" />
+<button class="btn btn-danger-ghost" type="submit">Cancel this order</button></form>
+}
+<a class="btn btn-ghost" asp-action="Orders">← All orders</a></section>

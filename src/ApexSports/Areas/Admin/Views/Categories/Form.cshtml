@@ -1,0 +1,10 @@
+@model CategoryFormVm
+@{ ViewData["Title"] = Model.Id == 0 ? "New Category" : "Edit Category"; }
+<h1>@ViewData["Title"]</h1>
+<form asp-action="Save" method="post" class="form-card">
+<input type="hidden" asp-for="Id" /><div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
+<label>Name<input asp-for="Name" /></label><span asp-validation-for="Name" class="field-error"></span>
+<label>Description<input asp-for="Description" /></label>
+<label>Image path<input asp-for="ImagePath" /></label>
+<button class="btn btn-primary" type="submit">Save Category</button>
+<a class="btn btn-ghost" asp-action="Index">Cancel</a></form>

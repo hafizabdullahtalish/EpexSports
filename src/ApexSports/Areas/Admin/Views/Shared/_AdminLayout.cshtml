@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>@ViewData["Title"] - Apex Sports Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="~/css/site.css" asp-append-version="true" /></head>
+<body class="admin-body">
+<div class="admin-shell">
+<aside class="admin-sidebar" id="adminSidebar">
+<a class="logo light" asp-area="" asp-controller="Home" asp-action="Index">APEX<span>SPORTS</span></a>
+<p class="admin-tag">Admin Panel</p>
+<nav>
+<a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">📊 Dashboard</a>
+<a asp-area="Admin" asp-controller="Products" asp-action="Index">🏏 Products</a>
+<a asp-area="Admin" asp-controller="Categories" asp-action="Index">🗂 Categories</a>
+<a asp-area="Admin" asp-controller="Orders" asp-action="Index">📦 Orders</a>
+<a asp-area="Admin" asp-controller="Customers" asp-action="Index">👥 Customers</a>
+<a asp-area="Admin" asp-controller="Reviews" asp-action="Index">⭐ Reviews</a>
+<a asp-area="Admin" asp-controller="Reports" asp-action="Index">📈 Reports</a>
+<a asp-area="" asp-controller="Home" asp-action="Index">↩ View Store</a>
+</nav>
+<form asp-area="" asp-controller="Account" asp-action="Logout" method="post"><button class="btn btn-ghost btn-block" type="submit">Logout</button></form>
+</aside>
+<main class="admin-main">
+<button class="nav-toggle admin-toggle" id="adminToggle" aria-label="Open admin menu">☰ Menu</button>
+@if (TempData["Success"] is string ok) { <div class="alert alert-success">@ok</div> }
+@if (TempData["Error"] is string err) { <div class="alert alert-error">@err</div> }
+@RenderBody()
+</main></div>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body></html>
