@@ -30,7 +30,7 @@ public class DashboardController(AppDbContext db) : Controller
 }
 
 [Area("Admin"), Authorize(Roles = "Admin")]
-public class ProductsController(AppDbContext db, IWebHostEnvironment env) : Controller
+public class ProductsController(AppDbContext db, IWebHostEnvironment env, ILogger<ProductsController> log) : Controller
 {
     public async Task<IActionResult> Index(string? search)
     {
@@ -51,9 +51,18 @@ public class ProductsController(AppDbContext db, IWebHostEnvironment env) : Cont
         if (p is null) return NotFound();
         return View("Form", new ProductFormVm
         {
-            Id = p.Id, Name = p.Name, Brand = p.Brand, Sport = p.Sport, SkillLevel = p.SkillLevel,
-            Description = p.Description, Price = p.Price, CompareAtPrice = p.CompareAtPrice,
-            ImagePath = p.ImagePath, IsActive = p.IsActive, IsFeatured = p.IsFeatured, CategoryId = p.CategoryId,
+            Id = p.Id,
+            Name = p.Name,
+            Brand = p.Brand,
+            Sport = p.Sport,
+            SkillLevel = p.SkillLevel,
+            Description = p.Description,
+            Price = p.Price,
+            CompareAtPrice = p.CompareAtPrice,
+            ImagePath = p.ImagePath,
+            IsActive = p.IsActive,
+            IsFeatured = p.IsFeatured,
+            CategoryId = p.CategoryId,
             VariantsText = StoreLogic.VariantsToText(p.Variants),
             Categories = await db.Categories.OrderBy(c => c.Name).ToListAsync()
         });
@@ -80,21 +89,31 @@ public class ProductsController(AppDbContext db, IWebHostEnvironment env) : Cont
         if (vm.ImageUpload is { Length: > 0 })
         {
             var ext = Path.GetExtension(vm.ImageUpload.FileName).ToLowerInvariant();
-            if (!new[] { ".jpg", ".jpeg", ".png", ".webp", ".svg" }.Contains(ext) || vm.ImageUpload.Length > 3 * 1024 * 1024)
+            if (!new[] { ".jpg", ".jpeg", ".png", ".webp", ".svg" }.Contains(ext) || vm.ImageUpload.Length > 5 * 1024 * 1024)
             {
-                ModelState.AddModelError(nameof(vm.ImageUpload), "Image must be jpg/png/webp/svg and under 3 MB.");
+                ModelState.AddModelError("", "Image must be jpg/png/webp/svg and under 5 MB.");
                 return View("Form", vm);
             }
-            var dir = Path.Combine(env.WebRootPath, "uploads");
-            Directory.CreateDirectory(dir);
-            var fileName = $"{Guid.NewGuid():N}{ext}";
-            await using var stream = System.IO.File.Create(Path.Combine(dir, fileName));
-            await vm.ImageUpload.CopyToAsync(stream);
-            p.ImagePath = $"/uploads/{fileName}";
+            try
+            {
+                var root = env.WebRootPath ?? Path.Combine(env.ContentRootPath, "wwwroot");
+                var dir = Path.Combine(root, "uploads");
+                Directory.CreateDirectory(dir);
+                var fileName = $"{Guid.NewGuid():N}{ext}";
+                await using (var stream = System.IO.File.Create(Path.Combine(dir, fileName)))
+                    await vm.ImageUpload.CopyToAsync(stream);
+                p.ImagePath = $"/uploads/{fileName}";
+            }
+            catch (Exception ex)
+            {
+                log.LogError(ex, "Product image upload failed.");
+                ModelState.AddModelError("", "Image could not be saved: " + ex.Message);
+                return View("Form", vm);
+            }
         }
         if (string.IsNullOrWhiteSpace(p.ImagePath)) p.ImagePath = "/images/products/placeholder.svg";
 
-        var parsed = StoreLogic.ParseVariants(vm.VariantsText);
+        var parsed = StoreLogic.ParseVariants(vm.VariantsText ?? "");
         if (!parsed.Any()) parsed.Add(new ProductVariant { SizeLabel = "Standard", Stock = 0 });
         // Replace variants that are not referenced by cart/order history; keep referenced ones updated in place.
         var referenced = await db.CartItems.Select(c => c.VariantId)

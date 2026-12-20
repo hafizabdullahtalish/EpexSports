@@ -208,3 +208,123 @@ input:focus,select:focus,textarea:focus{outline:3px solid rgba(240,78,35,.25);bo
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;scroll-behavior:auto!important}
 }
+
+/* ===== Admin fixes ===== */
+.admin-body {
+    overflow-x: hidden
+}
+
+.admin-shell {
+    grid-template-columns: 250px minmax(0,1fr)
+}
+
+.admin-main {
+    max-width: 100%
+}
+
+    .admin-main h1 {
+        font-size: clamp(1.4rem,2.4vw,2rem)
+    }
+
+.section-head a.btn-primary {
+    color: #fff
+}
+
+    .section-head a.btn-primary:hover {
+        color: #fff
+    }
+
+.admin-sidebar {
+    overflow-y: auto
+}
+
+    .admin-sidebar form {
+        margin-top: auto
+    }
+
+@media (min-width:901px) {
+    .admin-sidebar {
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        height: 100dvh
+    }
+}
+
+.table td:first-child, .table th:first-child {
+    width: 84px;
+    min-width: 84px
+}
+
+.thumb {
+    display: block;
+    width: 64px;
+    min-width: 64px;
+    max-width: none;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: var(--soft)
+}
+
+.admin-main .table-wrap {
+    max-width: 100%
+}
+
+.admin-main .table td small {
+    color: var(--muted)
+}
+
+/* ===== Admin: no sideways movement ===== */
+html {
+    overscroll-behavior-x: none
+}
+
+.admin-body, .admin-shell {
+    overflow-x: clip;
+    max-width: 100vw
+}
+
+.admin-main {
+    overflow-x: clip
+}
+
+    .admin-main .table {
+        min-width: 0;
+        width: 100%
+    }
+
+        .admin-main .table th, .admin-main .table td {
+            padding: .7rem .6rem
+        }
+
+    .admin-main .table-wrap {
+        overflow-x: auto;
+        overscroll-behavior-x: contain
+    }
+
+    .admin-main .row-actions {
+        white-space: normal
+    }
+
+        .admin-main .row-actions .btn {
+            margin: .1rem 0
+        }
+
+    .admin-main img {
+        max-width: 100%
+    }
+
+/* ===== No white bounce at top/bottom ===== */
+html {
+    overscroll-behavior: none;
+    background: var(--soft)
+}
+
+    html:has(.admin-body) {
+        background: var(--soft)
+    }
+
+    html:has(.site-footer) {
+        background: var(--ink)
+    }

@@ -37,8 +37,14 @@ public class ShopController(AppDbContext db) : Controller
             Products = await q.Skip((page - 1) * PageSize).Take(PageSize).ToListAsync(),
             Categories = await db.Categories.OrderBy(c => c.Name).ToListAsync(),
             Sports = await db.Products.Where(p => p.IsActive).Select(p => p.Sport).Distinct().OrderBy(s => s).ToListAsync(),
-            Search = search, CategoryId = categoryId, Sport = sport, Skill = skill, Sort = sort,
-            Page = page, TotalCount = total, TotalPages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize))
+            Search = search,
+            CategoryId = categoryId,
+            Sport = sport,
+            Skill = skill,
+            Sort = sort,
+            Page = page,
+            TotalCount = total,
+            TotalPages = Math.Max(1, (int)Math.Ceiling(total / (double)PageSize))
         };
         return View(vm);
     }
@@ -53,12 +59,14 @@ public class ShopController(AppDbContext db) : Controller
             .Where(p => p.IsActive && p.Id != id && p.CategoryId == product.CategoryId).Take(4).ToListAsync();
         var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         ViewBag.CanReview = false;
+        ViewBag.ReviewState = userId is null ? "guest" : "noorder";
         if (userId is not null)
         {
             var delivered = await db.Orders.AnyAsync(o => o.UserId == userId && o.Status == OrderStatus.Delivered
                 && o.Items.Any(i => i.ProductId == id));
             var reviewed = await db.Reviews.AnyAsync(r => r.ProductId == id && r.UserId == userId);
             ViewBag.CanReview = StoreLogic.CanReview(delivered, reviewed);
+            ViewBag.ReviewState = reviewed ? "reviewed" : (delivered ? "can" : "noorder");
         }
         return View(product);
     }
@@ -77,7 +85,9 @@ public class ShopController(AppDbContext db) : Controller
         }
         db.Reviews.Add(new Review
         {
-            ProductId = productId, UserId = userId, Rating = Math.Clamp(rating, 1, 5),
+            ProductId = productId,
+            UserId = userId,
+            Rating = Math.Clamp(rating, 1, 5),
             Title = (title ?? "").Trim()[..Math.Min(120, (title ?? "").Trim().Length)],
             Comment = (comment ?? "").Trim()[..Math.Min(1000, (comment ?? "").Trim().Length)],
             IsApproved = true

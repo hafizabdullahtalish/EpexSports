@@ -2,6 +2,7 @@ services:
   web:
     build: .
     container_name: apex-web
+    user: "0:0"
     ports:
       - "8084:8080"
     environment:

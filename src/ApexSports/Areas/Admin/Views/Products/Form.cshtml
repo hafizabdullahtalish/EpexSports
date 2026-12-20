@@ -1,23 +1,33 @@
 @model ProductFormVm
-@{ ViewData["Title"] = Model.Id == 0 ? "New Product" : "Edit Product"; }
+@{
+    ViewData["Title"] = Model.Id == 0 ? "New Product" : "Edit Product";
+}
 <h1>@ViewData["Title"]</h1>
 <form asp-action="Save" method="post" enctype="multipart/form-data" class="form-card wide-form">
-<input type="hidden" asp-for="Id" /><div asp-validation-summary="ModelOnly" class="alert alert-error"></div>
-<div class="form-grid">
-<label>Name<input asp-for="Name" /></label><label>Brand<input asp-for="Brand" /></label>
-<label>Sport<input asp-for="Sport" placeholder="Cricket, Football, Running…" /></label>
-<label>Skill level<select asp-for="SkillLevel" asp-items="Html.GetEnumSelectList<SkillLevel>()"></select></label>
-<label>Category<select asp-for="CategoryId">@foreach (var c in Model.Categories) { <option value="@c.Id" selected="@(Model.CategoryId==c.Id)">@c.Name</option> }</select></label>
-<label>Price (Rs.)<input asp-for="Price" type="number" step="1" min="1" /></label>
-<label>Compare-at price (Rs., optional)<input asp-for="CompareAtPrice" type="number" step="1" min="0" /></label>
-<label>Image path<input asp-for="ImagePath" placeholder="/images/products/football.svg" /></label>
-<label>Or upload image (jpg/png/webp/svg, max 3 MB)<input asp-for="ImageUpload" type="file" accept=".jpg,.jpeg,.png,.webp,.svg" /></label>
-<span asp-validation-for="ImageUpload" class="field-error"></span>
-<label class="span-2">Description<textarea asp-for="Description" rows="3"></textarea></label>
-<label class="span-2">Size/weight options — one per line: Size|Colour|Stock|PriceAdjustment
-<textarea asp-for="VariantsText" rows="5" placeholder="UK 9|Black|12|0"></textarea></label>
-<label class="radio-row"><input asp-for="IsActive" /> Active in shop</label>
-<label class="radio-row"><input asp-for="IsFeatured" /> Featured on home page</label>
+    <input type="hidden" asp-for="Id" /><div asp-validation-summary="All" class="alert alert-error"></div>
+    <div class="form-grid">
+        <label>Name<input asp-for="Name" /></label><label>Brand<input asp-for="Brand" /></label>
+        <label>Sport<input asp-for="Sport" placeholder="Cricket, Football, Running…" /></label>
+        <label>Skill level<select asp-for="SkillLevel" asp-items="Html.GetEnumSelectList<SkillLevel>()"></select></label>
+        <label>Category<select asp-for="CategoryId">@foreach (var c in Model.Categories) {
+            <option value="@c.Id" selected="@(Model.CategoryId == c.Id)">@c.Name</option>
+        }
+    </select></label>
+    <label>Price (Rs.)<input asp-for="Price" type="number" step="1" min="1" /></label>
+    <label>Compare-at price (Rs., optional)<input asp-for="CompareAtPrice" type="number" step="1" min="0" /></label>
+    <label>Image path (optional)<input asp-for="ImagePath" placeholder="/images/products/football.svg" /></label>
+    <label>Or upload image (jpg/png/webp/svg, max 5 MB)<input asp-for="ImageUpload" type="file" accept=".jpg,.jpeg,.png,.webp,.svg" /></label>
+    @if (!string.IsNullOrWhiteSpace(Model.ImagePath))
+    {
+        <div class="span-2"><small>Current image:</small><br /><img src="@Model.ImagePath" alt="Current image" style="max-height:120px;max-width:200px;object-fit:contain;" /></div>
+    }
+    <label class="span-2">Description<textarea asp-for="Description" rows="3"></textarea></label>
+    <label class="span-2">
+        Size/weight options — one per line: Size|Colour|Stock|PriceAdjustment
+        <textarea asp-for="VariantsText" rows="5" placeholder="UK 9|Black|12|0"></textarea>
+    </label>
+    <label class="radio-row"><input asp-for="IsActive" /> Active in shop</label>
+    <label class="radio-row"><input asp-for="IsFeatured" /> Featured on home page</label>
 </div>
 <button class="btn btn-primary" type="submit">Save Product</button>
 <a class="btn btn-ghost" asp-action="Index">Cancel</a></form>

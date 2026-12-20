@@ -74,12 +74,12 @@ public class ProductFormVm
     [Required, MaxLength(1200)] public string Description { get; set; } = "";
     [Range(1, 10000000)] public decimal Price { get; set; }
     public decimal? CompareAtPrice { get; set; }
-    public string ImagePath { get; set; } = "";
+    public string? ImagePath { get; set; }
     public IFormFile? ImageUpload { get; set; }
     public bool IsActive { get; set; } = true;
     public bool IsFeatured { get; set; }
     public int CategoryId { get; set; }
-    public string VariantsText { get; set; } = "";
+    public string? VariantsText { get; set; }
     public List<Category> Categories { get; set; } = new();
 }
 public class CategoryFormVm

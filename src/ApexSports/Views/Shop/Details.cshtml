@@ -1,75 +1,117 @@
 @model Product
-@{ ViewData["Title"] = Model.Name; var related = (List<Product>)ViewBag.Related; var discount = StoreLogic.DiscountPercent(Model.Price, Model.CompareAtPrice); }
+@{
+    ViewData["Title"] = Model.Name; var related = (List<Product>)ViewBag.Related; var discount = StoreLogic.DiscountPercent(Model.Price, Model.CompareAtPrice);
+}
 <nav class="crumbs"><a asp-controller="Home" asp-action="Index">Home</a> / <a asp-action="Index">Shop</a> / @Model.Category?.Name</nav>
 <section class="details-layout">
-  <div class="details-media">
-    <img src="@Model.ImagePath" alt="@Model.Name" />
-    @if (discount.HasValue) { <span class="badge-discount big">-@discount%</span> }
-  </div>
-  <div class="details-copy">
-    <p class="eyebrow dark">@Model.Brand · @Model.Sport · @Model.SkillLevel</p>
-    <h1>@Model.Name</h1>
-    <div class="stars">@for (var i = 1; i <= 5; i++) { <span class="@(i <= Math.Round(Model.AverageRating) ? "on" : "")">★</span> } <small>@Model.AverageRating.ToString("0.0") (@Model.Reviews.Count review(s))</small></div>
-    <div class="price-row large"><span class="price" id="livePrice">Rs. @Model.Price.ToString("N0")</span>
-    @if (Model.CompareAtPrice.HasValue) { <span class="compare">Rs. @Model.CompareAtPrice.Value.ToString("N0")</span> }</div>
-    <p>@Model.Description</p>
-    <ul class="spec-list">
-      <li><strong>Category:</strong> @Model.Category?.Name</li>
-      <li><strong>Sport:</strong> @Model.Sport</li>
-      <li><strong>Skill level:</strong> @Model.SkillLevel</li>
-      <li><strong>Availability:</strong> @StoreLogic.AvailabilityLabel(Model.TotalStock)</li>
-      <li><strong>Delivery:</strong> Rs. 350, free over Rs. 10,000 · Cash on Delivery</li>
-    </ul>
-    <form asp-controller="Cart" asp-action="Add" method="post" class="buy-form">
-      <input type="hidden" name="productId" value="@Model.Id" />
-      <label>Size / Option
-        <select name="variantId" id="variantSelect" required>
-          @foreach (var v in Model.Variants)
-          {
-            <option value="@v.Id" data-price="@StoreLogic.EffectivePrice(Model.Price, v.PriceAdjustment)" disabled="@(v.Stock <= 0)">
-              @v.Label — @(v.Stock <= 0 ? "Out of stock" : $"{v.Stock} in stock")@(v.PriceAdjustment != 0 ? $" ({(v.PriceAdjustment > 0 ? "+" : "")}Rs. {v.PriceAdjustment:N0})" : "")
-            </option>
-          }
-        </select>
-      </label>
-      <label>Quantity<input type="number" name="quantity" value="1" min="1" max="99" /></label>
-      <button class="btn btn-primary btn-lg btn-block" type="submit" disabled="@(Model.TotalStock <= 0)">Add to Cart</button>
-    </form>
-    <a asp-controller="Home" asp-action="SizeGuide">Not sure about size? Open the guide →</a>
-  </div>
+    <div class="details-media">
+        <img src="@Model.ImagePath" alt="@Model.Name" />
+        @if (discount.HasValue)
+        {
+            <span class="badge-discount big">-@discount%</span>
+        }
+    </div>
+    <div class="details-copy">
+        <p class="eyebrow dark">@Model.Brand · @Model.Sport · @Model.SkillLevel</p>
+        <h1>@Model.Name</h1>
+        <div class="stars">@for (var i = 1; i <= 5; i++) {
+            <span class="@(i <= Math.Round(Model.AverageRating) ? "on" : "")">★</span>
+        }
+        <small>@Model.AverageRating.ToString("0.0") (@Model.Reviews.Count review(s))</small></div>
+        <div class="price-row large">
+            <span class="price" id="livePrice">Rs. @Model.Price.ToString("N0")</span>
+            @if (Model.CompareAtPrice.HasValue)
+            {
+                <span class="compare">Rs. @Model.CompareAtPrice.Value.ToString("N0")</span>
+            }
+        </div>
+        <p>@Model.Description</p>
+        <ul class="spec-list">
+            <li><strong>Category:</strong> @Model.Category?.Name</li>
+            <li><strong>Sport:</strong> @Model.Sport</li>
+            <li><strong>Skill level:</strong> @Model.SkillLevel</li>
+            <li><strong>Availability:</strong> @StoreLogic.AvailabilityLabel(Model.TotalStock)</li>
+            <li><strong>Delivery:</strong> Rs. 350, free over Rs. 10,000 · Cash on Delivery</li>
+        </ul>
+        <form asp-controller="Cart" asp-action="Add" method="post" class="buy-form">
+            <input type="hidden" name="productId" value="@Model.Id" />
+            <label>
+                Size / Option
+                <select name="variantId" id="variantSelect" required>
+                    @foreach (var v in Model.Variants)
+                    {
+                        <option value="@v.Id" data-price="@StoreLogic.EffectivePrice(Model.Price, v.PriceAdjustment)" disabled="@(v.Stock <= 0)">
+                            @v.Label — @(v.Stock <= 0 ? "Out of stock" : $"{v.Stock} in stock")@(v.PriceAdjustment != 0 ? $" ({(v.PriceAdjustment > 0 ? "+" : "")}Rs. {v.PriceAdjustment:N0})" : "")
+                        </option>
+                    }
+                </select>
+            </label>
+            <label>Quantity<input type="number" name="quantity" value="1" min="1" max="99" /></label>
+            <button class="btn btn-primary btn-lg btn-block" type="submit" disabled="@(Model.TotalStock <= 0)">Add to Cart</button>
+        </form>
+        <a asp-controller="Home" asp-action="SizeGuide">Not sure about size? Open the guide →</a>
+    </div>
 </section>
 
 <section class="reviews">
-  <h2>Customer Reviews</h2>
-  @if (!Model.Reviews.Any()) { <p>No reviews yet. Delivered customers can write the first one.</p> }
-  @foreach (var r in Model.Reviews.OrderByDescending(r => r.CreatedAt))
-  {
-    <article class="review"><div class="stars">@for (var i = 1; i <= 5; i++) { <span class="@(i <= r.Rating ? "on" : "")">★</span> }</div>
-    <strong>@r.Title</strong><p>@r.Comment</p><small>@r.User?.FullName · @r.CreatedAt.ToString("dd MMM yyyy") · Verified purchase</small></article>
-  }
-  @if ((bool)ViewBag.CanReview)
-  {
+    <h2>Customer Reviews</h2>
+    @if (!Model.Reviews.Any())
+    {
+        <p>No reviews yet. Delivered customers can write the first one.</p>
+    }
+    @foreach (var r in Model.Reviews.OrderByDescending(r => r.CreatedAt))
+    {
+        <article class="review">
+            <div class="stars">@for (var i = 1; i <= 5; i++) {
+                <span class="@(i <= r.Rating ? "on" : "")">★</span>
+            }
+        </div>
+        <strong>@r.Title</strong><p>@r.Comment</p><small>@r.User?.FullName · @r.CreatedAt.ToString("dd MMM yyyy") · Verified purchase</small>
+    </article>
+}
+@{
+    var reviewState = (string)(ViewBag.ReviewState ?? "guest");
+}
+@if ((bool)ViewBag.CanReview)
+{
     <form asp-action="AddReview" method="post" class="form-card">
-      <h3>Write a review</h3>
-      <input type="hidden" name="productId" value="@Model.Id" />
-      <label>Rating<select name="rating"><option>5</option><option>4</option><option>3</option><option>2</option><option>1</option></select></label>
-      <label>Title<input name="title" maxlength="120" required /></label>
-      <label>Comment<textarea name="comment" rows="3" maxlength="1000" required></textarea></label>
-      <button class="btn btn-primary" type="submit">Publish Review</button>
+        <h3>Write a review</h3>
+        <input type="hidden" name="productId" value="@Model.Id" />
+        <label>Rating<select name="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Terrible</option></select></label>
+        <label>Title<input name="title" maxlength="120" required /></label>
+        <label>Comment<textarea name="comment" rows="3" maxlength="1000" required></textarea></label>
+        <button class="btn btn-primary" type="submit">Publish Review</button>
     </form>
-  }
+}
+else if (reviewState == "guest")
+{
+    <p class="demo-note">Want to review this product? <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Context.Request.Path">Log in</a> first. Only customers whose order for this product has been delivered can write a review.</p>
+}
+else if (reviewState == "reviewed")
+{
+    <p class="demo-note">You have already reviewed this product. Thank you!</p>
+}
+else
+{
+    <p class="demo-note">You can write a review once an order containing this product has been marked <strong>Delivered</strong>.</p>
+}
 </section>
 
 @if (related.Any())
 {
-  <section><div class="section-head"><h2>You may also like</h2></div>
-  <div class="product-grid">@foreach (var p in related) { <partial name="_ProductCard" model="p" /> }</div></section>
+    <section>
+        <div class="section-head"><h2>You may also like</h2></div>
+        <div class="product-grid">@foreach (var p in related) {
+            <partial name="_ProductCard" model="p" />
+        }
+    </div>
+</section>
 }
 @section Scripts {
-<script>
-document.getElementById('variantSelect')?.addEventListener('change', function () {
-  var price = this.selectedOptions[0]?.dataset.price;
-  if (price) document.getElementById('livePrice').textContent = 'Rs. ' + Number(price).toLocaleString('en-US');
-});
-</script>
+    <script>
+        document.getElementById('variantSelect')?.addEventListener('change', function () {
+            var price = this.selectedOptions[0]?.dataset.price;
+            if (price) document.getElementById('livePrice').textContent = 'Rs. ' + Number(price).toLocaleString('en-US');
+        });
+    </script>
 }
