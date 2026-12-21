@@ -43,15 +43,17 @@ public class CartController(AppDbContext db) : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    // quantity = value in the number box; step = -1 / +1 from the minus / plus buttons (0 when typing + Update).
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> Update(int id, int quantity)
+    public async Task<IActionResult> Update(int id, int quantity, int step = 0)
     {
         var item = await db.CartItems.Include(c => c.Variant).FirstOrDefaultAsync(c => c.Id == id && c.UserId == UserId);
         if (item is null) return NotFound();
-        if (quantity <= 0) db.CartItems.Remove(item);
-        else if (!StoreLogic.IsValidQuantity(quantity, item.Variant!.Stock))
+        var target = step != 0 ? item.Quantity + Math.Clamp(step, -1, 1) : quantity;
+        if (target <= 0) db.CartItems.Remove(item);
+        else if (!StoreLogic.IsValidQuantity(target, item.Variant!.Stock))
             TempData["Error"] = $"Only {item.Variant.Stock} available.";
-        else item.Quantity = quantity;
+        else item.Quantity = target;
         await db.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }

@@ -6,3 +6,5 @@ obj/
 TestResults/
 src/ApexSports/wwwroot/uploads/*
 !src/ApexSports/wwwroot/uploads/.gitkeep
+
+src/ApexSports/wwwroot/uploads/

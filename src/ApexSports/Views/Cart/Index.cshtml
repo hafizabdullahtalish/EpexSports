@@ -1,37 +1,46 @@
 @model List<CartItem>
-@{ ViewData["Title"] = "Cart"; decimal subtotal = ViewBag.Subtotal; decimal fee = ViewBag.DeliveryFee; }
+@{
+    ViewData["Title"] = "Cart"; decimal subtotal = ViewBag.Subtotal; decimal fee = ViewBag.DeliveryFee;
+}
 <h1>Your Cart</h1>
-@if (!Model.Any()) { <div class="empty">Your cart is empty. <a asp-controller="Shop" asp-action="Index">Shop gear →</a></div> }
+@if (!Model.Any())
+{
+    <div class="empty">Your cart is empty. <a asp-controller="Shop" asp-action="Index">Shop gear →</a></div>
+}
 else
 {
-<div class="cart-layout">
-  <div class="cart-items">
-  @foreach (var i in Model)
-  {
-    var unit = StoreLogic.EffectivePrice(i.Product!.Price, i.Variant!.PriceAdjustment);
-    <article class="cart-row">
-      <img src="@i.Product.ImagePath" alt="@i.Product.Name" />
-      <div class="cart-info"><strong>@i.Product.Name</strong><span>@i.Variant.Label · Rs. @unit.ToString("N0") each</span>
-      <span class="stock">@StoreLogic.AvailabilityLabel(i.Variant.Stock)</span></div>
-      <form asp-action="Update" method="post" class="qty-form">
-        <input type="hidden" name="id" value="@i.Id" />
-        <button type="submit" name="quantity" value="@(i.Quantity - 1)" aria-label="Decrease">−</button>
-        <input type="number" name="quantity" value="@i.Quantity" min="0" max="@i.Variant.Stock" aria-label="Quantity" />
-        <button type="submit" name="quantity" value="@(i.Quantity + 1)" aria-label="Increase">+</button>
-        <button class="btn btn-ghost btn-sm" type="submit">Update</button>
-      </form>
-      <div class="cart-line">Rs. @((unit * i.Quantity).ToString("N0"))</div>
-      <form asp-action="Remove" method="post"><input type="hidden" name="id" value="@i.Id" /><button class="btn btn-danger-ghost btn-sm" type="submit">Remove</button></form>
-    </article>
-  }
-  </div>
-  <aside class="summary-card">
-    <h2>Order Summary</h2>
-    <div><span>Subtotal</span><strong>Rs. @subtotal.ToString("N0")</strong></div>
-    <div><span>Delivery</span><strong>@(fee == 0 ? "FREE" : $"Rs. {fee:N0}")</strong></div>
-    <div class="summary-total"><span>Total</span><strong>Rs. @((subtotal + fee).ToString("N0"))</strong></div>
-    <a class="btn btn-primary btn-lg btn-block" asp-controller="Checkout" asp-action="Index">Proceed to Checkout</a>
-    <a class="btn btn-ghost btn-block" asp-controller="Shop" asp-action="Index">Continue Shopping</a>
-  </aside>
-</div>
+    <div class="cart-layout">
+        <div class="cart-items">
+            @foreach (var i in Model)
+            {
+                var unit = StoreLogic.EffectivePrice(i.Product!.Price, i.Variant!.PriceAdjustment);
+                <article class="cart-row">
+                    <img src="@i.Product.ImagePath" alt="@i.Product.Name" />
+                    <div class="cart-info">
+                        <strong>@i.Product.Name</strong><span>@i.Variant.Label · Rs. @unit.ToString("N0") each</span>
+                        <span class="stock">@StoreLogic.AvailabilityLabel(i.Variant.Stock)</span>
+                    </div>
+                    <form asp-action="Update" method="post" class="qty-form">
+                        <input type="hidden" name="id" value="@i.Id" />
+                        @* Hidden default button: pressing Enter in the number box just saves the typed quantity. *@
+                        <button type="submit" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">Update</button>
+                        <button type="submit" name="step" value="-1" aria-label="Decrease">−</button>
+                        <input type="number" name="quantity" value="@i.Quantity" min="0" max="@i.Variant.Stock" aria-label="Quantity" />
+                        <button type="submit" name="step" value="1" aria-label="Increase">+</button>
+                        <button class="btn btn-ghost btn-sm" type="submit">Update</button>
+                    </form>
+                    <div class="cart-line">Rs. @((unit * i.Quantity).ToString("N0"))</div>
+                    <form asp-action="Remove" method="post"><input type="hidden" name="id" value="@i.Id" /><button class="btn btn-danger-ghost btn-sm" type="submit">Remove</button></form>
+                </article>
+            }
+        </div>
+        <aside class="summary-card">
+            <h2>Order Summary</h2>
+            <div><span>Subtotal</span><strong>Rs. @subtotal.ToString("N0")</strong></div>
+            <div><span>Delivery</span><strong>@(fee == 0 ? "FREE" : $"Rs. {fee:N0}")</strong></div>
+            <div class="summary-total"><span>Total</span><strong>Rs. @((subtotal + fee).ToString("N0"))</strong></div>
+            <a class="btn btn-primary btn-lg btn-block" asp-controller="Checkout" asp-action="Index">Proceed to Checkout</a>
+            <a class="btn btn-ghost btn-block" asp-controller="Shop" asp-action="Index">Continue Shopping</a>
+        </aside>
+    </div>
 }
