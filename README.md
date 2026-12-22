@@ -131,3 +131,4 @@ The workflow `.github/workflows/ci-cd.yml` runs on every push to `main`:
 - Containerization: Docker and Docker Compose
 - CI/CD: GitHub Actions
 - Cloud deployment (Azure): excluded as per university instructions
+Updated for viva demo.
